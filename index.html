@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión de Tareas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <div class="container">
+      <div class="top-bar">
+        <div>
+          <h2>Gestión de Tareas</h2>
+          <p class="subtitle">Sistema CRUD con login</p>
+        </div>
+        <button id="logoutBtn" class="btn btn-danger" onclick="logout()">Cerrar sesión</button>
+      </div>
+
+      <div class="form-card">
+        <label for="taskInput">Nueva tarea</label>
+        <div class="input-row">
+          <input
+            type="text"
+            id="taskInput"
+            placeholder="Escribe una tarea"
+            maxlength="80"
+          />
+          <button id="addTaskBtn" class="btn btn-primary" onclick="addTask()">Agregar</button>
+        </div>
+      </div>
+
+      <p id="message" class="message"></p>
+
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Tarea</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="taskTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

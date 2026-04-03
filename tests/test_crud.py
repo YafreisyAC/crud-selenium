@@ -1,0 +1,107 @@
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+import os
+import time
+
+
+BASE_URL = "http://127.0.0.1:5500"
+
+
+def crear_carpeta_si_no_existe(ruta):
+    if not os.path.exists(ruta):
+        os.makedirs(ruta)
+
+
+def guardar_captura(driver, nombre_archivo):
+    carpeta = "screenshots/crud"
+    crear_carpeta_si_no_existe(carpeta)
+    driver.save_screenshot(f"{carpeta}/{nombre_archivo}")
+
+
+def iniciar_driver():
+    driver = webdriver.Chrome()
+    driver.maximize_window()
+    return driver
+
+
+def login(driver):
+    driver.get(f"{BASE_URL}/login.html")
+
+    driver.find_element(By.ID, "username").send_keys("admin")
+    driver.find_element(By.ID, "password").send_keys("1234")
+    driver.find_element(By.ID, "loginBtn").click()
+
+    time.sleep(2)
+
+
+def test_crear_tarea():
+    driver = iniciar_driver()
+    login(driver)
+
+    driver.find_element(By.ID, "taskInput").send_keys("Tarea Selenium")
+    driver.find_element(By.ID, "addTaskBtn").click()
+
+    time.sleep(2)
+    guardar_captura(driver, "crear_tarea.png")
+
+    assert "Tarea Selenium" in driver.page_source
+
+    driver.quit()
+
+
+def test_crear_tarea_vacia():
+    driver = iniciar_driver()
+    login(driver)
+
+    driver.find_element(By.ID, "addTaskBtn").click()
+
+    time.sleep(2)
+    guardar_captura(driver, "crear_tarea_vacia.png")
+
+    assert "Ingresa una tarea válida" in driver.page_source
+
+    driver.quit()
+
+
+def test_editar_tarea():
+    driver = iniciar_driver()
+    login(driver)
+
+    driver.find_element(By.ID, "taskInput").send_keys("Editar prueba")
+    driver.find_element(By.ID, "addTaskBtn").click()
+    time.sleep(1)
+
+    driver.find_element(By.XPATH, "//button[contains(text(),'Editar')]").click()
+    time.sleep(1)
+
+    alert = driver.switch_to.alert
+    alert.send_keys("Tarea editada Selenium")
+    alert.accept()
+
+    time.sleep(2)
+    guardar_captura(driver, "editar_tarea.png")
+
+    assert "Tarea editada Selenium" in driver.page_source
+
+    driver.quit()
+
+
+def test_eliminar_tarea():
+    driver = iniciar_driver()
+    login(driver)
+
+    driver.find_element(By.ID, "taskInput").send_keys("Eliminar prueba")
+    driver.find_element(By.ID, "addTaskBtn").click()
+    time.sleep(1)
+
+    driver.find_element(By.XPATH, "//button[contains(text(),'Eliminar')]").click()
+
+    alert = driver.switch_to.alert
+    alert.accept()
+
+    time.sleep(2)
+    guardar_captura(driver, "eliminar_tarea.png")
+
+    assert "Eliminar prueba" not in driver.page_source
+
+    driver.quit()

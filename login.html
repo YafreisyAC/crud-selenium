@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <div class="container login-container">
+      <div class="login-header">
+        <h2>Iniciar Sesión</h2>
+        <p class="subtitle">Accede al sistema de gestión de tareas</p>
+      </div>
+
+      <div class="form-card">
+        <label for="username">Usuario</label>
+        <input type="text" id="username" placeholder="Ingrese su usuario" maxlength="20" />
+
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" placeholder="Ingrese su contraseña" maxlength="20" />
+
+        <button id="loginBtn" class="btn btn-primary" onclick="login()">Entrar</button>
+      </div>
+
+      <p id="errorMessage" class="message error-text"></p>
+    </div>
+  </div>
+
+  <script>
+    function login() {
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const errorMessage = document.getElementById("errorMessage");
+
+      errorMessage.textContent = "";
+
+      if (username === "admin" && password === "1234") {
+        localStorage.setItem("auth", "true");
+        window.location.href = "index.html";
+      } else {
+        errorMessage.textContent = "Datos incorrectos";
+      }
+    }
+  </script>
+</body>
+</html>
