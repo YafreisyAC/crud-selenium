@@ -3,7 +3,6 @@ from selenium.webdriver.common.by import By
 import os
 import time
 
-
 BASE_URL = "http://127.0.0.1:5500"
 
 
@@ -26,12 +25,16 @@ def iniciar_driver():
 
 def login(driver):
     driver.get(f"{BASE_URL}/login.html")
+    time.sleep(2)
 
     driver.find_element(By.ID, "username").send_keys("admin")
-    driver.find_element(By.ID, "password").send_keys("1234")
-    driver.find_element(By.ID, "loginBtn").click()
+    time.sleep(1)
 
-    time.sleep(2)
+    driver.find_element(By.ID, "password").send_keys("1234")
+    time.sleep(1)
+
+    driver.find_element(By.ID, "loginBtn").click()
+    time.sleep(3)
 
 
 def test_crear_tarea():
@@ -39,13 +42,16 @@ def test_crear_tarea():
     login(driver)
 
     driver.find_element(By.ID, "taskInput").send_keys("Tarea Selenium")
-    driver.find_element(By.ID, "addTaskBtn").click()
+    time.sleep(1)
 
-    time.sleep(2)
+    driver.find_element(By.ID, "addTaskBtn").click()
+    time.sleep(3)
+
     guardar_captura(driver, "crear_tarea.png")
 
     assert "Tarea Selenium" in driver.page_source
 
+    time.sleep(2)
     driver.quit()
 
 
@@ -54,12 +60,13 @@ def test_crear_tarea_vacia():
     login(driver)
 
     driver.find_element(By.ID, "addTaskBtn").click()
+    time.sleep(3)
 
-    time.sleep(2)
     guardar_captura(driver, "crear_tarea_vacia.png")
 
     assert "Ingresa una tarea válida" in driver.page_source
 
+    time.sleep(2)
     driver.quit()
 
 
@@ -68,21 +75,25 @@ def test_editar_tarea():
     login(driver)
 
     driver.find_element(By.ID, "taskInput").send_keys("Editar prueba")
-    driver.find_element(By.ID, "addTaskBtn").click()
     time.sleep(1)
 
+    driver.find_element(By.ID, "addTaskBtn").click()
+    time.sleep(2)
+
     driver.find_element(By.XPATH, "//button[contains(text(),'Editar')]").click()
-    time.sleep(1)
+    time.sleep(2)
 
     alert = driver.switch_to.alert
     alert.send_keys("Tarea editada Selenium")
+    time.sleep(1)
     alert.accept()
+    time.sleep(3)
 
-    time.sleep(2)
     guardar_captura(driver, "editar_tarea.png")
 
     assert "Tarea editada Selenium" in driver.page_source
 
+    time.sleep(2)
     driver.quit()
 
 
@@ -91,17 +102,21 @@ def test_eliminar_tarea():
     login(driver)
 
     driver.find_element(By.ID, "taskInput").send_keys("Eliminar prueba")
-    driver.find_element(By.ID, "addTaskBtn").click()
     time.sleep(1)
 
+    driver.find_element(By.ID, "addTaskBtn").click()
+    time.sleep(2)
+
     driver.find_element(By.XPATH, "//button[contains(text(),'Eliminar')]").click()
+    time.sleep(2)
 
     alert = driver.switch_to.alert
     alert.accept()
+    time.sleep(3)
 
-    time.sleep(2)
     guardar_captura(driver, "eliminar_tarea.png")
 
     assert "Eliminar prueba" not in driver.page_source
 
+    time.sleep(2)
     driver.quit()

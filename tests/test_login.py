@@ -3,7 +3,6 @@ from selenium.webdriver.common.by import By
 import os
 import time
 
-
 BASE_URL = "http://127.0.0.1:5500"
 
 
@@ -27,46 +26,60 @@ def iniciar_driver():
 def test_login_camino_feliz():
     driver = iniciar_driver()
     driver.get(f"{BASE_URL}/login.html")
+    time.sleep(2)
 
     driver.find_element(By.ID, "username").send_keys("admin")
-    driver.find_element(By.ID, "password").send_keys("1234")
-    driver.find_element(By.ID, "loginBtn").click()
+    time.sleep(1)
 
-    time.sleep(2)
+    driver.find_element(By.ID, "password").send_keys("1234")
+    time.sleep(1)
+
+    driver.find_element(By.ID, "loginBtn").click()
+    time.sleep(3)
+
     guardar_captura(driver, "login_camino_feliz.png")
 
     assert "Gestión de Tareas" in driver.page_source
 
+    time.sleep(2)
     driver.quit()
 
 
 def test_login_negativo_credenciales_invalidas():
     driver = iniciar_driver()
     driver.get(f"{BASE_URL}/login.html")
+    time.sleep(2)
 
     driver.find_element(By.ID, "username").send_keys("admin")
-    driver.find_element(By.ID, "password").send_keys("0000")
-    driver.find_element(By.ID, "loginBtn").click()
+    time.sleep(1)
 
-    time.sleep(2)
+    driver.find_element(By.ID, "password").send_keys("0000")
+    time.sleep(1)
+
+    driver.find_element(By.ID, "loginBtn").click()
+    time.sleep(3)
+
     guardar_captura(driver, "login_negativo_credenciales_invalidas.png")
 
     mensaje_error = driver.find_element(By.ID, "errorMessage").text
     assert mensaje_error == "Datos incorrectos"
 
+    time.sleep(2)
     driver.quit()
 
 
 def test_login_limite_campos_vacios():
     driver = iniciar_driver()
     driver.get(f"{BASE_URL}/login.html")
+    time.sleep(2)
 
     driver.find_element(By.ID, "loginBtn").click()
+    time.sleep(3)
 
-    time.sleep(2)
     guardar_captura(driver, "login_limite_campos_vacios.png")
 
     mensaje_error = driver.find_element(By.ID, "errorMessage").text
     assert mensaje_error == "Datos incorrectos"
 
+    time.sleep(2)
     driver.quit()
