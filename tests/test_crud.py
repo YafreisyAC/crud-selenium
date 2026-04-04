@@ -37,9 +37,16 @@ def login(driver):
     time.sleep(3)
 
 
+def limpiar_tareas(driver):
+    driver.execute_script("localStorage.setItem('tasks', '[]');")
+    driver.refresh()
+    time.sleep(2)
+
+
 def test_crear_tarea():
     driver = iniciar_driver()
     login(driver)
+    limpiar_tareas(driver)
 
     driver.find_element(By.ID, "taskInput").send_keys("Tarea Selenium")
     time.sleep(1)
@@ -58,21 +65,23 @@ def test_crear_tarea():
 def test_crear_tarea_vacia():
     driver = iniciar_driver()
     login(driver)
+    limpiar_tareas(driver)
 
     driver.find_element(By.ID, "addTaskBtn").click()
-    time.sleep(3)
+    time.sleep(1)
 
     guardar_captura(driver, "crear_tarea_vacia.png")
 
-    assert "Ingresa una tarea válida" in driver.page_source
+    mensaje = driver.find_element(By.ID, "message").text
+    assert mensaje == "Ingresa una tarea válida"
 
     time.sleep(2)
     driver.quit()
 
-
 def test_editar_tarea():
     driver = iniciar_driver()
     login(driver)
+    limpiar_tareas(driver)
 
     driver.find_element(By.ID, "taskInput").send_keys("Editar prueba")
     time.sleep(1)
@@ -100,6 +109,7 @@ def test_editar_tarea():
 def test_eliminar_tarea():
     driver = iniciar_driver()
     login(driver)
+    limpiar_tareas(driver)
 
     driver.find_element(By.ID, "taskInput").send_keys("Eliminar prueba")
     time.sleep(1)
